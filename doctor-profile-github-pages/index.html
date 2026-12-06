@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#102b42">
+  <title>葉朔宏 醫師 · 電子名片</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2 12c3-4.7 6.3-7 10-7s7 2.3 10 7c-3 4.7-6.3 7-10 7s-7-2.3-10-7Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20.6 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11.1 11.1Z"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <path d="M3 10h18M8 3v4m8-4v4M8 14h.01m4 0h.01m4 0h.01M8 17h.01m4 0h.01m4 0h.01"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 0 0-8 13.1L3 21l4.9-1A9 9 0 1 0 12 3Z"/>
+      <path d="M8 12h.01m4 0h.01m4 0h.01" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="icon-line" viewBox="0 0 24 24">
+      <path d="M22 11c0-4.1-4.5-7.5-10-7.5S2 6.9 2 11c0 3.7 3.5 6.7 8.1 7.4l-.4 2.5c-.1.6.4.8.9.5 2.2-1.2 4.7-2.9 6.6-4.5 3-1.4 4.8-3.6 4.8-5.9Z" fill="currentColor" stroke="none"/>
+      <path d="M5.8 9.4v3.5h1.8m1.6-3.5v3.5m2-3.5v3.5m0-3.5 2.6 3.5V9.4m4.4 0h-2.2v3.5h2.2m-2.2-1.8h1.8" stroke="#102b42" stroke-width="1"/>
+    </symbol>
+    <symbol id="icon-contact" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="17" rx="2"/>
+      <path d="M8 2v4m8-4v4M7.5 19a4.5 4.5 0 0 1 9 0"/>
+      <circle cx="12" cy="11" r="2.5"/>
+    </symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24">
+      <circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="5" r="3"/>
+      <circle cx="18" cy="19" r="3"/>
+      <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"/>
+      <path d="m4 7 8 6 8-6"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-cap" viewBox="0 0 24 24">
+      <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5a8 8 0 0 0 12 0v-5m4-2v6"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M12 6a11.5 11.5 0 0 0-9-2v14a11.5 11.5 0 0 1 9 2 11.5 11.5 0 0 1 9-2V4a11.5 11.5 0 0 0-9 2v14"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="4" y="8" width="12" height="12" rx="2"/>
+      <path d="M8 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2"/>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24">
+      <path d="M7 17 17 7m-7 0h7v7"/>
+    </symbol>
+    <symbol id="icon-hospital" viewBox="0 0 24 24">
+      <path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21v-9h3m12 0h3v9H3m7 0v-5h4v5M12 6v5m-2.5-2.5h5"/>
+    </symbol>
+  </svg>
+
+  <div class="card-shell" id="top">
+    <header class="toolbar">
+      <a class="brand" href="#top" lang="en" aria-label="Ophthalmology">
+        <svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+        <span>Ophthalmology</span>
+      </a>
+      <nav class="display-controls" aria-label="快捷操作與顯示設定" data-label="display">
+        <a class="toolbar-line" href="https://line.me/R/ti/p/%40099ffijj" data-label="joinLine" aria-label="加入 LINE">
+          <svg class="icon" aria-hidden="true"><use href="#icon-line"></use></svg>
+        </a>
+        <button type="button" data-share-card data-label="shareCard" aria-label="分享名片">
+          <svg class="icon" aria-hidden="true"><use href="#icon-share"></use></svg>
+        </button>
+        <button type="button" id="language" lang="en" aria-label="Switch to English">EN</button>
+        <button type="button" id="theme" aria-label="深色模式" aria-pressed="false">
+          <svg class="icon moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          <svg class="icon sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero" aria-labelledby="profile-name">
+        <p class="hero-kicker" lang="en">Professional Profile · Eye Care</p>
+        <div class="portrait-frame">
+          <img src="./profile-portrait.png" width="1122" height="1402" alt="">
+        </div>
+        <h1 id="profile-name" class="identity" data-bilingual>
+          <span lang="zh-Hant">葉朔宏 醫師</span>
+          <span lang="en">So Hung Yeh, MD</span>
+        </h1>
+        <div class="hero-position">
+          <p id="profile-institution" data-i="institution">國立臺灣大學醫學院附設醫院</p>
+          <p id="profile-position" class="hero-role" data-i="position">眼科部｜總醫師</p>
+        </div>
+      </section>
+
+      <div class="card-sections">
+        <section class="profile-section" id="background" aria-labelledby="background-title">
+          <div class="section-heading">
+            <svg class="icon section-icon" aria-hidden="true"><use href="#icon-cap"></use></svg>
+            <h2 id="background-title" data-i="background">學經歷</h2>
+          </div>
+          <p class="section-kicker" lang="en">Education &amp; Professional Experience</p>
+          <ol class="timeline">
+            <li>
+              <p class="timeline-current" data-i="current">現職</p>
+              <div class="timeline-detail" data-bilingual>
+                <div lang="zh-Hant">
+                  <p>國立臺灣大學醫學院附設醫院</p>
+                  <p>眼科部 總醫師</p>
+                </div>
+                <div lang="en">
+                  <p>Chief Resident, Department of Ophthalmology</p>
+                  <p>National Taiwan University Hospital</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="timeline-detail" data-bilingual>
+                <div lang="zh-Hant">
+                  <p>國立臺灣大學醫學院附設醫院</p>
+                  <p>眼科部 住院醫師</p>
+                </div>
+                <div lang="en">
+                  <p>Resident Physician, Department of Ophthalmology</p>
+                  <p>National Taiwan University Hospital</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="timeline-detail" data-bilingual>
+                <div lang="zh-Hant">
+                  <p>美國加州大學聖地牙哥分校</p>
+                  <p>眼科海外交換</p>
+                </div>
+                <div lang="en">
+                  <p>International Exchange, Department of Ophthalmology</p>
+                  <p>University of California San Diego (UC San Diego), USA</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="timeline-detail" data-bilingual>
+                <div lang="zh-Hant">
+                  <p>國立臺灣大學醫學系</p>
+                  <p>醫學士</p>
+                </div>
+                <div lang="en">
+                  <p>Doctor of Medicine (MD), National Taiwan University</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="profile-section" id="specialties" aria-labelledby="specialties-title">
+          <div class="section-heading">
+            <svg class="icon section-icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+            <h2 id="specialties-title" data-i="expertise">臨床專長</h2>
+          </div>
+          <p class="section-kicker" lang="en">Clinical Specialties</p>
+          <ul class="specialty-grid">
+            <li class="specialty-card" data-bilingual>
+              <span lang="zh-Hant">一般眼科疾病</span>
+              <span lang="en">General Ophthalmology</span>
+            </li>
+            <li class="specialty-card" data-bilingual>
+              <span lang="zh-Hant">乾眼症</span>
+              <span lang="en">Dry Eye Disease</span>
+            </li>
+            <li class="specialty-card" data-bilingual>
+              <span lang="zh-Hant">兒童視力保健</span>
+              <span lang="en">Pediatric Eye Care</span>
+            </li>
+            <li class="specialty-card" data-bilingual>
+              <span lang="zh-Hant">近視控制</span>
+              <span lang="en">Myopia Control</span>
+            </li>
+            <li class="specialty-card" data-bilingual>
+              <span lang="zh-Hant">高度近視</span>
+              <span lang="en">High Myopia</span>
+            </li>
+            <li class="specialty-card" data-bilingual>
+              <span lang="zh-Hant">糖尿病視網膜病變</span>
+              <span lang="en">Diabetic Retinopathy</span>
+            </li>
+            <li class="specialty-card" data-bilingual>
+              <span lang="zh-Hant">白內障手術</span>
+              <span lang="en">Cataract Surgery</span>
+            </li>
+            <li class="specialty-card" data-bilingual>
+              <span lang="zh-Hant">眼整形手術</span>
+              <span lang="en">Oculoplastic Surgery</span>
+            </li>
+          </ul>
+        </section>
+
+        <details class="foldout" id="publications">
+          <summary class="section-heading foldout-toggle">
+            <svg class="icon section-icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+            <span class="menu-title" data-i="publications">學術著作</span>
+            <span class="foldout-hint" aria-hidden="true">
+              <span class="expand-label" data-i="expand">展開</span>
+              <span class="collapse-label" data-i="collapse">收合</span>
+              <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </span>
+          </summary>
+          <div class="foldout-content">
+            <p class="section-kicker" lang="en">Selected Publications</p>
+            <ul class="publication-list">
+              <li>
+                <a class="publication" href="https://link.springer.com/article/10.1007/s10384-026-01404-6" target="_blank" rel="noopener">
+                  <span class="publication-meta" lang="en">2026 · Japanese Journal of Ophthalmology</span>
+                  <span class="publication-title" data-bilingual>
+                    <span lang="zh-Hant">眼周基底細胞癌之臨床特徵與復發預後因子</span>
+                    <span lang="en">Clinical characteristics and prognostic factors associated with recurrence in periocular basal cell carcinoma in a Taiwanese population</span>
+                  </span>
+                  <svg class="icon publication-icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                </a>
+              </li>
+              <li>
+                <a class="publication" href="https://link.springer.com/article/10.1186/s12886-021-01849-y" target="_blank" rel="noopener">
+                  <span class="publication-meta" lang="en">2021 · BMC Ophthalmology</span>
+                  <span class="publication-title" data-bilingual>
+                    <span lang="zh-Hant">眼瞼下垂手術之療效與可預測性研究</span>
+                    <span lang="en">Efficacy and predictability of Muller’s muscle-conjunctival resection with different tarsectomy lengths for unilateral blepharoptosis treatment</span>
+                  </span>
+                  <svg class="icon publication-icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <section id="quick-access" aria-labelledby="quick-access-title">
+          <details class="foldout contact-foldout">
+            <summary class="section-heading foldout-toggle">
+              <svg class="icon section-icon" aria-hidden="true"><use href="#icon-contact"></use></svg>
+              <span class="menu-title" id="quick-access-title" data-i="services">快速服務</span>
+              <span class="foldout-hint" aria-hidden="true">
+                <span class="expand-label" data-i="expand">展開</span>
+                <span class="collapse-label" data-i="collapse">收合</span>
+                <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+              </span>
+            </summary>
+            <div class="contact-list">
+              <div class="contact-row">
+                <svg class="icon contact-icon line-icon" aria-hidden="true"><use href="#icon-chat"></use></svg>
+                <div class="contact-value"><span class="line-name" lang="en">LINE</span><span id="line-id">@099ffijj</span></div>
+                <button type="button" class="contact-copy" data-copy-contact="line-id" data-label="copyLine" aria-label="複製 LINE 帳號">
+                  <span data-i="copyContact">複製</span>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                </button>
+              </div>
+              <div class="contact-row">
+                <svg class="icon contact-icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                <span class="contact-value" id="email-address">ophvision66@gmail.com</span>
+                <button type="button" class="contact-copy" data-copy-contact="email-address" data-label="copyEmail" aria-label="複製 Email">
+                  <span data-i="copyContact">複製</span>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                </button>
+              </div>
+            </div>
+            <p id="contact-copy-status" class="copy-feedback" role="status"></p>
+          </details>
+          <div class="service-grid">
+            <a class="service" href="https://line.me/R/ti/p/%40099ffijj">
+              <svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>
+              <span data-i="joinLine">加入 LINE</span>
+            </a>
+            <a class="service" id="vcard" href="./so-hung-yeh.vcf" download="so-hung-yeh.vcf">
+              <svg class="icon" aria-hidden="true"><use href="#icon-contact"></use></svg>
+              <span data-i="saveContact">儲存聯絡人</span>
+            </a>
+            <button type="button" class="service" id="share" data-share-card>
+              <svg class="icon" aria-hidden="true"><use href="#icon-share"></use></svg>
+              <span data-i="shareCard">分享名片</span>
+            </button>
+            <button type="button" class="service" id="appointment" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              <span data-i="appointment">門診掛號</span>
+            </button>
+            <button type="button" class="service" id="clinic" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+              <span data-i="clinic">看診資訊</span>
+            </button>
+            <button type="button" class="service" id="contact" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+              <span data-i="contact">聯絡留言</span>
+            </button>
+          </div>
+          <p id="vcard-hint" class="vcard-hint" data-i="vcardHint" role="status" hidden>開啟下載的 .vcf 檔案，再選擇新增或匯入聯絡人。</p>
+          <footer class="footer">
+            <p data-i="footerNote">本網站為個人專業介紹及一般就醫資訊，非院方官方網站。不提供線上診斷或緊急醫療服務。請勿透過公開聯絡管道傳送病歷、影像或其他敏感個資。</p>
+            <p class="footer-credit" lang="en">© 2026 · So Hung Yeh, MD · Ophthalmology</p>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="modal" aria-labelledby="modal-title" aria-describedby="modal-description">
+    <button type="button" class="close-button" data-dialog-close aria-label="關閉" data-label="close" autofocus>
+      <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+    <h2 id="modal-title"></h2>
+    <p id="modal-description"></p>
+    <textarea id="share-text" readonly aria-label="要複製的文字" data-label="shareText" hidden></textarea>
+    <button type="button" id="copy" class="copy-button" data-i="copy" hidden>複製文字</button>
+    <p id="status" class="status" role="status"></p>
+  </dialog>
+
+  <dialog id="clinic-dialog" class="clinic-dialog" aria-labelledby="clinic-dialog-title">
+    <header class="clinic-header">
+      <button type="button" class="close-button" data-dialog-close aria-label="關閉" data-label="close" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+      <h2 id="clinic-dialog-title" data-i="clinicTitle">門診資訊</h2>
+      <div class="clinic-provider">
+        <svg class="icon" aria-hidden="true"><use href="#icon-hospital"></use></svg>
+        <div>
+          <p class="clinic-hospital" data-i="institution">國立臺灣大學醫學院附設醫院</p>
+          <p class="clinic-department" data-i="department">眼科部</p>
+        </div>
+      </div>
+    </header>
+    <div class="clinic-scroll">
+      <section id="clinic-current" class="clinic-current" aria-labelledby="clinic-current-month" hidden>
+        <p id="clinic-current-month" class="clinic-current-month"></p>
+        <p id="clinic-current-slot" class="clinic-current-slot"></p>
+        <p id="clinic-current-weeks" class="clinic-week-label" hidden></p>
+      </section>
+      <section aria-labelledby="clinic-monthly-title">
+        <div class="clinic-schedule-heading">
+          <h3 id="clinic-monthly-title" data-i="monthlySchedule">各月門診</h3>
+          <span id="clinic-schedule-range"></span>
+        </div>
+        <div id="clinic-months"></div>
+      </section>
+    </div>
+    <footer class="clinic-footer">
+      <p data-i="clinicChanges">門診異動以院方公告為準。</p>
+      <p data-i="clinicWalkIn">若已額滿，可於看診當天至現場詢問加號。</p>
+    </footer>
+  </dialog>
+
+  <dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
+    <button type="button" class="close-button" data-dialog-close aria-label="關閉" data-label="close" autofocus>
+      <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+    <h2 id="contact-dialog-title" data-i="contact">聯絡留言</h2>
+    <p data-i="contactIntro">請填寫想留言的事項。</p>
+    <form id="contact-form" method="dialog" data-delivery-url="https://formspree.io/f/xjyrvvlz">
+      <div class="contact-field">
+        <label for="contact-message" data-i="contactMessage">留言內容</label>
+        <textarea id="contact-message" name="message" rows="4" maxlength="800" required></textarea>
+      </div>
+      <p class="contact-form-note" data-i="contactPrivacy">請勿填寫病歷、檢查影像或其他敏感個資。</p>
+      <button type="submit" class="copy-button contact-submit" id="contact-submit" data-i="contactSend">送出</button>
+      <p id="contact-form-status" class="status" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
