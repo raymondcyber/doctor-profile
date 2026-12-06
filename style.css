@@ -648,10 +648,12 @@ textarea {
 }
 
 .contact-field input { min-height: 2.75rem; }
+.contact-field input::placeholder { color: var(--muted); opacity: .8; }
 .contact-field input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 #contact-dialog .contact-form-note { font-size: .8125rem; }
 .contact-submit { width: 100%; }
-.contact-submit:disabled { cursor: wait; opacity: .7; }
+.contact-submit:disabled { cursor: not-allowed; opacity: .7; }
+.contact-submit[aria-busy="true"] { cursor: wait; }
 
 @media (prefers-reduced-motion: reduce) {
   .service { transition: none; }

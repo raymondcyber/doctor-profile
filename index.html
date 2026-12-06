@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#102b42">
   <title>葉朔宏 醫師 · 電子名片</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -369,14 +369,22 @@
       <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
     </button>
     <h2 id="contact-dialog-title" data-i="contact">聯絡留言</h2>
-    <p data-i="contactIntro">請填寫想留言的事項。</p>
+    <p data-i="contactIntro">請填寫想留言的事項。如需回覆，請留下聯絡方式。</p>
     <form id="contact-form" method="dialog" data-delivery-url="https://formspree.io/f/xjyrvvlz">
+      <div class="contact-field">
+        <label for="contact-name" data-i="contactName">姓名</label>
+        <input id="contact-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="contact-field">
+        <label for="contact-method" data-i="contactMethod">聯絡方式（選填）</label>
+        <input id="contact-method" name="contact" type="text" placeholder="手機 / Email" autocapitalize="none" spellcheck="false">
+      </div>
       <div class="contact-field">
         <label for="contact-message" data-i="contactMessage">留言內容</label>
         <textarea id="contact-message" name="message" rows="4" maxlength="800" required></textarea>
       </div>
       <p class="contact-form-note" data-i="contactPrivacy">請勿填寫病歷、檢查影像或其他敏感個資。</p>
-      <button type="submit" class="copy-button contact-submit" id="contact-submit" data-i="contactSend">送出</button>
+      <button type="submit" class="copy-button contact-submit" id="contact-submit" data-i="contactSend" disabled>送出</button>
       <p id="contact-form-status" class="status" role="status"></p>
     </form>
   </dialog>

@@ -21,7 +21,9 @@ const english = {
   monthlySchedule: 'Monthly Schedule',
   clinicChanges: 'Check the hospital’s announcements for schedule changes.',
   clinicWalkIn: 'If appointments are full, you can ask in person about walk-in availability on the day.',
-  contactIntro: 'Enter the details of your message.',
+  contactIntro: 'Enter the details of your message. If you’d like a reply, please leave your contact details.',
+  contactName: 'Name',
+  contactMethod: 'Contact details (optional)',
   contactMessage: 'Message',
   contactPrivacy: 'Please leave out medical records, images and other sensitive personal details.',
   contactSend: 'Send',
@@ -68,6 +70,9 @@ const position = byId('profile-position');
 const clinicDialog = byId('clinic-dialog');
 const contactDialog = byId('contact-dialog');
 const contactForm = byId('contact-form');
+const contactName = byId('contact-name');
+const contactMethod = byId('contact-method');
+const contactMessage = byId('contact-message');
 const contactSubmit = byId('contact-submit');
 const contactFormStatus = byId('contact-form-status');
 const deliveryUrl = contactForm.dataset.deliveryUrl.trim();
@@ -82,6 +87,7 @@ const translatedText = [...document.querySelectorAll('[data-i]')].map((element) 
 
 let language = 'zh';
 let darkMode = false;
+let contactSending = false;
 try {
   language = localStorage.getItem('profile-language') === 'en' ? 'en' : 'zh';
   darkMode = localStorage.getItem('profile-theme') === 'dark';
@@ -116,6 +122,7 @@ function renderLanguage() {
   languageButton.textContent = translate('EN', 'ZH');
   languageButton.setAttribute('aria-label', translate('Switch to English', 'Switch to Traditional Chinese'));
   vcardLink.setAttribute('href', translate('./so-hung-yeh.vcf', './so-hung-yeh-en.vcf'));
+  if (contactMethod) contactMethod.placeholder = translate('手機 / Email', 'Phone / Email');
   contactStatus.textContent = '';
   contactFormStatus.textContent = '';
   renderTheme();
@@ -255,19 +262,46 @@ function showClinic() {
 byId('appointment').addEventListener('click', showClinic);
 byId('clinic').addEventListener('click', showClinic);
 
+clinicDialog.addEventListener('close', () => {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('open') !== 'clinic') return;
+
+  url.searchParams.delete('open');
+  window.history.replaceState(window.history.state, '', url.href);
+});
+
+function syncContactSubmit() {
+  const nameComplete = !contactName?.required || Boolean(contactName.value.trim());
+  contactSubmit.disabled = contactSending || !nameComplete || !contactMessage.value.trim();
+}
+
 byId('contact').addEventListener('click', () => {
   contactFormStatus.textContent = '';
   contactDialog.showModal();
+  syncContactSubmit();
 });
+
+contactForm.addEventListener('input', syncContactSubmit);
+contactForm.addEventListener('change', syncContactSubmit);
+contactForm.addEventListener('focusin', syncContactSubmit);
+window.addEventListener('pageshow', syncContactSubmit);
+syncContactSubmit();
 
 contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (contactSubmit.disabled) return;
+  if (contactSending) return;
 
-  const message = String(new FormData(contactForm).get('message') ?? '').trim();
+  const fields = new FormData(contactForm);
+  const name = String(fields.get('name') ?? '').trim();
+  const message = String(fields.get('message') ?? '').trim();
+  if (contactName?.required && !name) {
+    contactFormStatus.textContent = translate('請填寫姓名。', 'Enter your name.');
+    contactName.focus();
+    return;
+  }
   if (!message) {
     contactFormStatus.textContent = translate('請填寫留言內容。', 'Enter a message.');
-    byId('contact-message').focus();
+    contactMessage.focus();
     return;
   }
 
@@ -279,14 +313,21 @@ contactForm.addEventListener('submit', async (event) => {
     return;
   }
 
+  const payload = { message };
+  const contact = String(fields.get('contact') ?? '').trim();
+  if (name) payload.name = name;
+  if (contact) payload.contact = contact;
+
   // Set the form's delivery URL after connecting a service that accepts this JSON and sends it to the inbox.
-  contactSubmit.disabled = true;
+  contactSending = true;
+  contactSubmit.setAttribute('aria-busy', 'true');
+  syncContactSubmit();
   contactFormStatus.textContent = translate('正在送出留言…', 'Sending your message…');
   try {
     const response = await fetch(deliveryUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify(payload),
     });
     if (!response.ok) throw new Error('The service did not accept the message');
     contactForm.reset();
@@ -294,7 +335,9 @@ contactForm.addEventListener('submit', async (event) => {
   } catch {
     contactFormStatus.textContent = translate('目前無法送出，請稍後再試。', 'Unable to send right now. Try again later.');
   } finally {
-    contactSubmit.disabled = false;
+    contactSending = false;
+    contactSubmit.removeAttribute('aria-busy');
+    syncContactSubmit();
   }
 });
 
@@ -365,3 +408,7 @@ vcardLink.addEventListener('click', () => {
 });
 
 renderLanguage();
+
+if (new URLSearchParams(window.location.search).get('open') === 'clinic') {
+  showClinic();
+}
